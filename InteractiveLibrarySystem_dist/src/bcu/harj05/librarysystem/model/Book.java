@@ -1,6 +1,6 @@
-package bcu.cmp5332.librarysystem.model;
+package bcu.harj05.librarysystem.model;
 
-import bcu.cmp5332.librarysystem.main.LibraryException;
+import bcu.harj05.librarysystem.main.LibraryException;
 import java.time.LocalDate;
 
 public class Book {

@@ -1,7 +1,7 @@
-package bcu.cmp5332.librarysystem.data;
+package bcu.harj05.librarysystem.data;
 
-import bcu.cmp5332.librarysystem.main.LibraryException;
-import bcu.cmp5332.librarysystem.model.Library;
+import bcu.harj05.librarysystem.main.LibraryException;
+import bcu.harj05.librarysystem.model.Library;
 import java.io.IOException;
 
 public class LoanDataManager implements DataManager {

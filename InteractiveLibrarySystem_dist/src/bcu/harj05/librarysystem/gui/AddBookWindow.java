@@ -1,8 +1,8 @@
-package bcu.cmp5332.librarysystem.gui;
+package bcu.harj05.librarysystem.gui;
 
-import bcu.cmp5332.librarysystem.commands.AddBook;
-import bcu.cmp5332.librarysystem.commands.Command;
-import bcu.cmp5332.librarysystem.main.LibraryException;
+import bcu.harj05.librarysystem.commands.AddBook;
+import bcu.harj05.librarysystem.commands.Command;
+import bcu.harj05.librarysystem.main.LibraryException;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
