@@ -2,6 +2,7 @@ package bcu.harj05.librarysystem.commands;
 
 import bcu.harj05.librarysystem.main.LibraryException;
 import bcu.harj05.librarysystem.model.Library;
+import bcu.harj05.librarysystem.model.Patron;
 
 import java.time.LocalDate;
 
