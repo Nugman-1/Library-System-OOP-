@@ -65,6 +65,8 @@ public class Patron {
     
     public void addBook(Book book) {
         // TODO: implementation here
+        //4.8
+        books.add(book);
     }
 }
  
