@@ -3,7 +3,7 @@ package bcu.harj05.librarysystem.model;
 import java.time.LocalDate;
 
 public class Loan {
-    
+
     private Patron patron;
     private Book book;
     private LocalDate startDate;
@@ -11,8 +11,46 @@ public class Loan {
 
     public Loan(Patron patron, Book book, LocalDate startDate, LocalDate dueDate) {
         // TODO: implementation here
+        //setup of attributes
+        this.patron = patron;
+        this.book = book;
+        this.startDate = startDate;
+        this.dueDate = dueDate;
     }
-    
+
+
     // TODO: implementation of Getter and Setter methods
+    public Patron getPatron() {
+        return patron;
+    }
+
+    public void setPatron(Patron patron) {
+        this.patron = patron;
+    }
+
+    public Book getBook() {
+        return book;
+    }
+
+    public void setBook(Book book) {
+        this.book = book;
+    }
+
+    public LocalDate getStartDate(){
+        return startDate;
+    }
+
+    public void  setStartDate(LocalDate dueDate) {
+        this.startDate = startDate;
+    }
+
+    public LocalDate getDueDate(){
+        return dueDate;
+    }
+
+    public void setDueDate(LocalDate dueDate){
+        this.dueDate = dueDate;
+    }
+
 }
  

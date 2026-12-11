@@ -61,7 +61,8 @@ public class CommandParser {
                 if (cmd.equals("borrow")) {
                     
                 } else if (cmd.equals("renew")) {
-                    
+                    //4.7 renew a patrons loan
+                    return new RenewBook(patronID, bookID);
                 } else if (cmd.equals("return")) {
                     
                 }

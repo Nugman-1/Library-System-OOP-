@@ -71,11 +71,20 @@ public class Book {
 
     public LocalDate getDueDate() {
         // TODO: implementation here
-        return null;
+        // 4.7 book is a available when their is no due date
+        if (loan == null) {
+            return null;
+        }
+        return loan.getDueDate();
     }
     
     public void setDueDate(LocalDate dueDate) throws LibraryException {
         // TODO: implementation here
+        //4.7 set books due date
+        if (loan == null) {
+            throw new LibraryException("this book is not on loan and its due date cant be set");
+        }
+        loan.setDueDate(dueDate);
     }
 
     public Loan getLoan() {
