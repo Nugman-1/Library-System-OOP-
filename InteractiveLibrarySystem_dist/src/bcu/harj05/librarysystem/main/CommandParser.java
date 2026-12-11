@@ -40,7 +40,8 @@ public class CommandParser {
                 if (line.equals("listbooks")) {
                     return new ListBooks();
                 } else if (line.equals("listpatrons")) {
-                     
+                     //4.4 list all patrons in the library Database
+                    return new ListPatrons();
                 } else if (line.equals("help")) {
                     return new Help();
                 }
