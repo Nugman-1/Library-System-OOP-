@@ -20,7 +20,7 @@ public class Patron {
         this.phone = phone;
     }
     // 4.1 create methods to get and set patron atribute
-    public int GetId(){
+    public int getId(){
         return id;
     }
 
