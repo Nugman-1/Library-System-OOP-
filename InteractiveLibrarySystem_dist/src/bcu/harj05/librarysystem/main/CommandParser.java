@@ -50,7 +50,8 @@ public class CommandParser {
                 if (cmd.equals("showbook")) {
                     
                 } else if (cmd.equals("showpatron")) {
-                    
+                    //4.3 list the patron and their loaned books
+                    return new ShowPatron(id);
                 }
             } else if (parts.length == 3) {
                 int patronID = Integer.parseInt(parts[1]);

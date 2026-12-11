@@ -32,7 +32,11 @@ public class Library {
 
     public Patron getPatronByID(int id) throws LibraryException {
         // TODO: implementation here
-        return null;
+        //4.3
+        if (!patrons.containsKey(id)){
+            throw  new LibraryException("There is no such patron with that ID.");
+        }
+        return patrons.get(id); // change from return null
     }
 
     public void addBook(Book book) {

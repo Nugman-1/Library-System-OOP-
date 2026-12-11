@@ -4,6 +4,7 @@ import bcu.harj05.librarysystem.main.LibraryException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
 
 public class Patron {
     
@@ -18,6 +19,7 @@ public class Patron {
         this.id = id;
         this.name = name;
         this.phone = phone;
+
     }
     // 4.1 create methods to get and set patron atribute
     public int getId(){
@@ -28,7 +30,7 @@ public class Patron {
         this.id = id;
     }
 
-    public String getName(String name) {
+    public String getName() {
         return name;
     }
 
@@ -44,7 +46,10 @@ public class Patron {
         this.phone = phone;
     }
 
-
+    //4.3 Used by Show patron to list loans owned by patron
+    public List<Book> getBooks() {
+        return Collections.unmodifiableList(books);
+    }
 
     public void borrowBook(Book book, LocalDate dueDate) throws LibraryException {
         // TODO: implementation here
