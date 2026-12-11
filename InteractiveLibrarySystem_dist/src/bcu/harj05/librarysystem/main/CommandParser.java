@@ -1,10 +1,7 @@
 package bcu.harj05.librarysystem.main;
 
-import bcu.harj05.librarysystem.commands.LoadGUI;
-import bcu.harj05.librarysystem.commands.ListBooks;
-import bcu.harj05.librarysystem.commands.AddBook;
-import bcu.harj05.librarysystem.commands.Command;
-import bcu.harj05.librarysystem.commands.Help;
+import bcu.harj05.librarysystem.commands.*;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -29,7 +26,14 @@ public class CommandParser {
                 
                 return new AddBook(title, author, publicationYear);
             } else if (cmd.equals("addpatron")) {
-                
+                // 4.1 Add patron
+                BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+                System.out.print("Name: ");
+                String name = br.readLine();
+                System.out.print("Phone Number:" );
+                String PhoneNumber = br.readLine();
+
+                return  new AddPatron(name, PhoneNumber);
             } else if (cmd.equals("loadgui")) {
                 return new LoadGUI();
             } else if (parts.length == 1) {

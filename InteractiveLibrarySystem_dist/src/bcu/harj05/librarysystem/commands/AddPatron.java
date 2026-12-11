@@ -19,7 +19,16 @@ public class AddPatron implements Command {
     @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {
         // TODO: implementation here
-        // 4.1
+        // 4.1 find Highest ID In use so a new patron get a UID
+        int maxID = 0;
+        for (Patron patron : library.getPatrons()) {
+            if (patron.getId() > maxID) {
+                maxID = patron.getId();
+            }
+        }
+        Patron patron = new Patron(maxID + 1, name, phone);
+        library.addPatron(patron);
+        System.out.println("Patron ID:" + patron.getId() + "added Successfully"); //confirmation message
     }
 }
  
