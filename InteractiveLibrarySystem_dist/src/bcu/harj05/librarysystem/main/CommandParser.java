@@ -48,8 +48,9 @@ public class CommandParser {
             } else if (parts.length == 2) {
                 int id = Integer.parseInt(parts[1]);
 
+                // Feature 4.2 - Implemented by Yuvraj
                 if (cmd.equals("showbook")) {
-                    
+                    return new ShowBook(id);
                 } else if (cmd.equals("showpatron")) {
                     //4.3 list the patron and their loaned books
                     return new ShowPatron(id);
@@ -59,12 +60,13 @@ public class CommandParser {
                 int bookID = Integer.parseInt(parts[2]);
 
                 if (cmd.equals("borrow")) {
-                    
+                    return new Borrow(patronID, bookID);
                 } else if (cmd.equals("renew")) {
                     //4.7 renew a patrons loan
                     return new RenewBook(patronID, bookID);
                 } else if (cmd.equals("return")) {
-                    
+                    // Feature 4.6 - Implemented by Yuvraj
+                  return new Return(patronID, bookID);
                 }
             }
         } catch (NumberFormatException ex) {

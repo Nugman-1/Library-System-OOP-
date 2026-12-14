@@ -51,22 +51,55 @@ public class Patron {
         return Collections.unmodifiableList(books);
     }
 
-    public void borrowBook(Book book, LocalDate dueDate) throws LibraryException {
-        // TODO: implementation here
+    public void borrowBook(Book book, LocalDate dueDate)
+        throws LibraryException {
+    borrowBook(book, LocalDate.now(), dueDate);
+}
+
+    public void borrowBook(Book book, LocalDate startDate,
+// TODO: implementation here [Done]
+        LocalDate dueDate) throws LibraryException {
+
+    if (book.isOnLoan()) {
+        throw new LibraryException("This book is already on loan.");
     }
+
+    Loan loan = new Loan(this, book, startDate, dueDate);
+
+    book.setLoan(loan);
+    addBook(book);
+}
 
     public void renewBook(Book book, LocalDate dueDate) throws LibraryException {
         // TODO: implementation here
     }
 
     public void returnBook(Book book) throws LibraryException {
-        // TODO: implementation here
+    // TODO: implementation here [Done]
+
+    if (!book.isOnLoan()) {
+        throw new LibraryException("This book is not on loan.");
     }
+
+    if (book.getLoan().getPatron() != this) {
+        throw new LibraryException(
+                "This book was not borrowed by this patron.");
+    }
+
+    if (!books.contains(book)) {
+        throw new LibraryException(
+                "Book not found in patron's borrowed books.");
+    }
+
+    book.returnToLibrary();
+    books.remove(book);
+}
     
     public void addBook(Book book) {
-        // TODO: implementation here
-        //4.8
+        // TODO: implementation here [Done]
+    if (!books.contains(book)) {
         books.add(book);
     }
+}
 }
  

@@ -56,8 +56,12 @@ public class Book {
     }
 
     public String getDetailsLong() {
-        // TODO: implementation here
-        return null;
+        // TODO: implementation here [Done]
+         return "Book #" + id
+            + "\nTitle: " + title
+            + "\nAuthor: " + author
+            + "\nPublication Year: " + publicationYear
+            + "\nStatus: " + getStatus();
     }
     
     public boolean isOnLoan() {
@@ -65,8 +69,12 @@ public class Book {
     }
     
     public String getStatus() {
-        // TODO: implementation here
-        return null;
+        // TODO: implementation here [Done]
+        if (isOnLoan()) {
+        return "On loan";
+    } else {
+        return "Available";
+    }
     }
 
     public LocalDate getDueDate() {
