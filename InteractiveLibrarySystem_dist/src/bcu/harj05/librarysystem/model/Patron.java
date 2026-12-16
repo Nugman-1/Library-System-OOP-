@@ -11,16 +11,21 @@ public class Patron {
     private int id;
     private String name;
     private String phone;
+    private String email; // 5.2 adding email atribute
     private final List<Book> books = new ArrayList<>();
     
     // TODO: implement constructor here
     //4.1. Add new Patrons (members) to the system.
-    public  Patron(int id, String name, String phone) {
+    public  Patron(int id, String name, String phone, String email) {
         this.id = id;
         this.name = name;
         this.phone = phone;
+        this.email = email; // 5.2 adding email atribute
 
     }
+
+
+
     // 4.1 create methods to get and set patron atribute
     public int getId(){
         return id;
@@ -44,6 +49,14 @@ public class Patron {
 
     public void setPhone(String phone){
         this.phone = phone;
+    }
+
+    public  String getEmail(){
+        return email;
+    }
+
+    public void  setEmail(String email) {
+        this.email = email;
     }
 
     //4.3 Used by Show patron to list loans owned by patron

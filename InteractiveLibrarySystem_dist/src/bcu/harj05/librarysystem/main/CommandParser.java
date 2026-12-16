@@ -32,8 +32,11 @@ public class CommandParser {
                 String name = br.readLine();
                 System.out.print("Phone Number:" );
                 String PhoneNumber = br.readLine();
+                //5.2 adding email
+                System.out.print("Email; ");
+                String email = br.readLine();
 
-                return  new AddPatron(name, PhoneNumber);
+                return  new AddPatron(name, PhoneNumber, email);
             } else if (cmd.equals("loadgui")) {
                 return new LoadGUI();
             } else if (parts.length == 1) {
