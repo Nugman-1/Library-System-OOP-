@@ -4,6 +4,7 @@ import bcu.harj05.librarysystem.model.Book;
 import bcu.harj05.librarysystem.model.Library;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JMenu;
@@ -60,7 +61,7 @@ public class MainWindow extends JFrame implements ActionListener {
         menuBar = new JMenuBar();
         setJMenuBar(menuBar);
 
-        //adding adminMenu menu and menu items
+        // adding adminMenu menu and menu items
         adminMenu = new JMenu("Admin");
         menuBar.add(adminMenu);
 
@@ -154,7 +155,13 @@ public class MainWindow extends JFrame implements ActionListener {
     }
 
     public void displayBooks() {
-        List<Book> booksList = library.getBooks();
+        // 7.1 skip deleted books in GUI view
+        List<Book> booksList = new ArrayList<>();
+        for (Book book : library.getBooks()) {
+            if (!book.isDeleted()) {
+                booksList.add(book);
+            }
+        }
         // headers for the table
         String[] columns = new String[]{"Title", "Author", "Pub Date", "Status"};
 

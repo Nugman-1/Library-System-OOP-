@@ -17,11 +17,18 @@ public interface Command {
             + "\tborrow                          borrow a book\n"
             + "\trenew                           renew a book\n"
             + "\treturn                          return a book\n"
+            + "	deletebook                      soft delete a book\n"
+            + "	deletepatron                    soft delete a patron\n"
             + "\tloadgui                         loads the GUI version of the app*\n"
             + "\thelp                            prints this help message*\n"
             + "\texit                            exits the program*";
 
     
+    public  default boolean changesState() { // 6.5
+        return false;
+    }
+
+
     public void execute(Library library, LocalDate currentDate) throws LibraryException;
     
 }

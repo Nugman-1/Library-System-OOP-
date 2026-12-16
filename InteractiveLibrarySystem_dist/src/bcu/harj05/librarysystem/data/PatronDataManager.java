@@ -17,7 +17,7 @@ public class PatronDataManager implements DataManager {
     @Override
     public void loadData(Library library) throws IOException, LibraryException {
         // TODO: implementation here
-        //4.8
+        // 4.8
         try (Scanner sc = new Scanner(new File(RESOURCE))){
             int line_idx = 1;
             while (sc.hasNextLine()){
@@ -27,8 +27,11 @@ public class PatronDataManager implements DataManager {
                     int id = Integer.parseInt(properties[0]);
                     String name = properties[1];
                     String phone = properties[2];
-                    String email = properties[3];//5.2
+                    String email = properties[3]; // 5.2
+                    // 7.2 5th field default false in old files
+                    boolean deleted = properties.length > 4 && Boolean.parseBoolean(properties[4]);
                     Patron patron = new Patron(id, name, phone, email);
+                    patron.setDeleted(deleted);
                     library.addPatron(patron);
                 } catch (NumberFormatException ex){
                     throw new LibraryException("Unable to parse patron id" + properties[0]
@@ -41,13 +44,14 @@ public class PatronDataManager implements DataManager {
     @Override
     public void storeData(Library library) throws IOException {
         // TODO: implementation here
-        //4.8
+        // 4.8
         try (PrintWriter out = new PrintWriter(new FileWriter(RESOURCE))) {
             for (Patron patron : library.getPatrons()) {
                 out.print(patron.getId() + SEPARATOR);
                 out.print(patron.getName() + SEPARATOR);
                 out.print(patron.getPhone() + SEPARATOR);
                 out.print(patron.getEmail() + SEPARATOR);
+                out.print(patron.isDeleted() + SEPARATOR); // 7.2
                 out.println();
 
             }

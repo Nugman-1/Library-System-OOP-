@@ -4,8 +4,12 @@ import bcu.harj05.librarysystem.model.Library;
 import bcu.harj05.librarysystem.main.LibraryException;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.io.File;
+import java.util.Map;
 
 public class LibraryData {
     
@@ -30,12 +34,32 @@ public class LibraryData {
         return library;
     }
 
-    public static void store(Library library) throws IOException {
-
-        for (DataManager dm : dataManagers) {
-            dm.storeData(library);
+    public static void store(Library library) throws IOException { // 6.5
+        //for (DataManager dm : dataManagers) {
+            //dm.storeData(library);
+        //}
+        File dir = new File("./resources/data"); // 6.5 creates a snapshos so if an issue occours it will fall back to the backup
+        Map<File, byte[]> backup = new LinkedHashMap<>();
+        File[] files = dir.listFiles();
+        if (files != null){
+            for (File f : files){
+                if(f.isFile()) {
+                    backup.put(f, Files.readAllBytes(f.toPath()));
+                }
+            }
+        }
+        try {
+            for (DataManager dm : dataManagers) {
+                dm.storeData(library);
+            }
+        } catch (IOException ex) {
+            for (Map.Entry<File, byte[]> entry : backup.entrySet()){
+                try {
+                    Files.write(entry.getKey().toPath(), entry.getValue());
+                } catch (IOException ignored) {}
+            }
+            throw ex;
         }
     }
-    
 }
  

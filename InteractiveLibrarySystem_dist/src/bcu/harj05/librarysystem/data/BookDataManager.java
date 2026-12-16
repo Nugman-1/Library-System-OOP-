@@ -25,7 +25,10 @@ public class BookDataManager implements DataManager {
                     String title = properties[1];
                     String author = properties[2];
                     String publicationYear = properties[3];
+                    // 7.1 5th field default false in old files
+                    boolean deleted = properties.length > 4 && Boolean.parseBoolean(properties[4]);
                     Book book = new Book(id, title, author, publicationYear);
+                    book.setDeleted(deleted);
                     library.addBook(book);
                 } catch (NumberFormatException ex) {
                     throw new LibraryException("Unable to parse book id " + properties[0] + " on line " + line_idx
@@ -44,6 +47,7 @@ public class BookDataManager implements DataManager {
                 out.print(book.getTitle() + SEPARATOR);
                 out.print(book.getAuthor() + SEPARATOR);
                 out.print(book.getPublicationYear() + SEPARATOR);
+                out.print(book.isDeleted() + SEPARATOR); // 7.1
                 out.println();
             }
         }

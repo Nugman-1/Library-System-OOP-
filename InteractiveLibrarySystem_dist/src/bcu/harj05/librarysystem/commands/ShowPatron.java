@@ -14,14 +14,14 @@ public class ShowPatron implements Command {
     public ShowPatron(int id) {
         this.id = id;
     }
-    //4.3 Prints one patron's details, followed by the books they have on loan.
+    // 4.3 Prints one patron details followed by the books they have on loan
     @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {
         Patron patron = library.getPatronByID(id);
         System.out.println("Patron #" + patron.getId());
         System.out.println("Name: " + patron.getName());
         System.out.println("Phone: " + patron.getPhone());
-        System.out.println("Email: " + patron.getEmail());//5.2
+        System.out.println("Email: " + patron.getEmail()); // 5.2
 
         List<Book> books = patron.getBooks();
         System.out.println("Books borrowed: " + books.size());

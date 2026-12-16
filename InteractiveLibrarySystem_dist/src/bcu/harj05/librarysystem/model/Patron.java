@@ -12,10 +12,11 @@ public class Patron {
     private String name;
     private String phone;
     private String email; // 5.2 adding email atribute
+    private boolean deleted = false; // 7.2 soft delete flag
     private final List<Book> books = new ArrayList<>();
     
     // TODO: implement constructor here
-    //4.1. Add new Patrons (members) to the system.
+    // 4.1 Add new Patrons members to the system
     public  Patron(int id, String name, String phone, String email) {
         this.id = id;
         this.name = name;
@@ -59,7 +60,17 @@ public class Patron {
         this.email = email;
     }
 
-    //4.3 Used by Show patron to list loans owned by patron
+    // 7.2 true if patron is soft deleted
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    // 7.2 set soft delete flag
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
+    }
+
+    // 4.3 Used by Show patron to list loans owned by patron
     public List<Book> getBooks() {
         return Collections.unmodifiableList(books);
     }

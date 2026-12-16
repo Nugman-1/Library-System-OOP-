@@ -26,12 +26,29 @@ public class Main {
 
             try {
                 Command command = CommandParser.parse(line);
-                command.execute(library, LocalDate.now());                
+                
+                if (command.changesState()) {
+                    Library rollback = LibraryData.load();
+                    command.execute(library, LocalDate.now());
+                    try {
+                        LibraryData.store(library);
+                    }catch (IOException ex) {
+                        library = rollback;
+                        System.out.println("Error: cant save changes to disk " + ex.getMessage() +
+                                "rollback has occurred ");
+                    }
+                }else {
+                    command.execute(library, LocalDate.now());
+                }
             } catch (LibraryException ex) {
                 System.out.println(ex.getMessage());
             }
         }
-        LibraryData.store(library);
+        try {
+            LibraryData.store(library);
+        }catch (IOException ex) {
+            System.out.println("Error: cant save data on exit " +ex.getMessage());
+        }
         System.exit(0);
     }
 }

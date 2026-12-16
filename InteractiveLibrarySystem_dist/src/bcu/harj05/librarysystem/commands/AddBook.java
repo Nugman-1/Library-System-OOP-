@@ -16,6 +16,11 @@ public class AddBook implements  Command {
         this.author = author;
         this.publicationYear = publicationYear;
     }
+
+     @Override // 6.5 check if changes state of db
+    public boolean changesState() {
+        return true;
+    }
     
     @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {

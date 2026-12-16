@@ -92,7 +92,7 @@ public class AddBookWindow extends JFrame implements ActionListener {
             addBook.execute(mw.getLibrary(), LocalDate.now());
             // refresh the view with the list of books
             mw.displayBooks();
-            // hide (close) the AddBookWindow
+            // hide close the AddBookWindow
             this.setVisible(false);
         } catch (LibraryException ex) {
             JOptionPane.showMessageDialog(this, ex, "Error", JOptionPane.ERROR_MESSAGE);

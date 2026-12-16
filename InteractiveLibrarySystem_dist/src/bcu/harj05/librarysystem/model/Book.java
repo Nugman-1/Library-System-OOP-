@@ -12,6 +12,8 @@ public class Book {
 
     private Loan loan;
 
+    private boolean deleted = false; // 7.1 flag for soft deletion
+
     public Book(int id, String title, String author, String publicationYear) {
         this.id = id;
         this.title = title;
@@ -54,6 +56,14 @@ public class Book {
     public String getDetailsShort() {
         return "Book #" + id + " - " + title;
     }
+    // 7.1 true if book is soft deleted
+    public boolean isDeleted() {
+        return  deleted;
+    }
+    // 7.1 set soft delete flag
+    public void  setDeleted(boolean deleted) {
+        this.deleted = deleted;
+    }
 
     public String getDetailsLong() {
         // TODO: implementation here [Done]
@@ -88,7 +98,7 @@ public class Book {
     
     public void setDueDate(LocalDate dueDate) throws LibraryException {
         // TODO: implementation here
-        //4.7 set books due date
+        // 4.7 set books due date
         if (loan == null) {
             throw new LibraryException("this book is not on loan and its due date cant be set");
         }

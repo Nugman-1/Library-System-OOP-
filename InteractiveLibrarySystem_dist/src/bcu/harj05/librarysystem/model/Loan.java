@@ -11,7 +11,7 @@ public class Loan {
 
     public Loan(Patron patron, Book book, LocalDate startDate, LocalDate dueDate) {
         // TODO: implementation here
-        //setup of attributes
+        // setup of attributes
         this.patron = patron;
         this.book = book;
         this.startDate = startDate;

@@ -32,7 +32,7 @@ public class CommandParser {
                 String name = br.readLine();
                 System.out.print("Phone Number:" );
                 String PhoneNumber = br.readLine();
-                //5.2 adding email
+                // 5.2 adding email
                 System.out.print("Email; ");
                 String email = br.readLine();
 
@@ -43,7 +43,7 @@ public class CommandParser {
                 if (line.equals("listbooks")) {
                     return new ListBooks();
                 } else if (line.equals("listpatrons")) {
-                     //4.4 list all patrons in the library Database
+                     // 4.4 list all patrons in the library Database
                     return new ListPatrons();
                 } else if (line.equals("help")) {
                     return new Help();
@@ -51,12 +51,18 @@ public class CommandParser {
             } else if (parts.length == 2) {
                 int id = Integer.parseInt(parts[1]);
 
-                // Feature 4.2 - Implemented by Yuvraj
+                // Feature 4.2 Implemented by Yuvraj
                 if (cmd.equals("showbook")) {
                     return new ShowBook(id);
                 } else if (cmd.equals("showpatron")) {
-                    //4.3 list the patron and their loaned books
+                    // 4.3 list the patron and their loaned books
                     return new ShowPatron(id);
+                } else if (cmd.equals("deletebook")) {
+                    // 7.1 soft delete book
+                    return new DeleteBook(id);
+                } else if (cmd.equals("deletepatron")) {
+                    // 7.2 soft delete patron
+                    return new DeletePatron(id);
                 }
             } else if (parts.length == 3) {
                 int patronID = Integer.parseInt(parts[1]);
@@ -65,10 +71,10 @@ public class CommandParser {
                 if (cmd.equals("borrow")) {
                     return new Borrow(patronID, bookID);
                 } else if (cmd.equals("renew")) {
-                    //4.7 renew a patrons loan
+                    // 4.7 renew a patrons loan
                     return new RenewBook(patronID, bookID);
                 } else if (cmd.equals("return")) {
-                    // Feature 4.6 - Implemented by Yuvraj
+                    // Feature 4.6 Implemented by Yuvraj
                   return new Return(patronID, bookID);
                 }
             }

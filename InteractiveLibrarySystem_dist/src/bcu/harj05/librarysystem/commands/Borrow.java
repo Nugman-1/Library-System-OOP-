@@ -6,8 +6,8 @@ import bcu.harj05.librarysystem.model.Library;
 import bcu.harj05.librarysystem.model.Patron;
 import java.time.LocalDate;
 
-// Feature 4.5 - Implemented by Yuvraj
-// Issue a book to a patron and calculate its due date.
+// Feature 4.5 Implemented by Yuvraj
+// Issue a book to a patron and calculate its due date
 public class Borrow implements Command {
 
     private final int patronId;
@@ -16,6 +16,11 @@ public class Borrow implements Command {
     public Borrow(int patronId, int bookId) {
         this.patronId = patronId;
         this.bookId = bookId;
+    }
+
+     @Override // 6.5 check if changes state of db
+    public boolean changesState() {
+        return true;
     }
 
     @Override

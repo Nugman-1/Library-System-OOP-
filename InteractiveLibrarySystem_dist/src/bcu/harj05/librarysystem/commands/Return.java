@@ -6,8 +6,8 @@ import bcu.harj05.librarysystem.model.Library;
 import bcu.harj05.librarysystem.model.Patron;
 import java.time.LocalDate;
 
-// Feature 4.6 - Implemented by Yuvraj
-// Process the return of a borrowed book.
+// Feature 4.6 Implemented by Yuvraj
+// Process the return of a borrowed book
 public class Return implements Command {
 
     private final int patronId;
@@ -16,6 +16,11 @@ public class Return implements Command {
     public Return(int patronId, int bookId) {
         this.patronId = patronId;
         this.bookId = bookId;
+    }
+
+     @Override // 6.5 check if changes state of db
+    public boolean changesState() {
+        return true;
     }
 
     @Override

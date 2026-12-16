@@ -12,10 +12,16 @@ public class ListBooks implements Command {
     @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {
         List<Book> books = library.getBooks();
+        int shown = 0;
         for (Book book : books) {
+            // 7.1 soft deleted books hidden from books list
+            if (book.isDeleted()) {
+                continue;
+            }
             System.out.println(book.getDetailsShort());
+            shown++;
         }
-        System.out.println(books.size() + " book(s)");
+        System.out.println(shown + " book(s)");
     }
 }
  
